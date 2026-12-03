@@ -1,3 +1,5 @@
+@experiment(aliasv2)
+
 // Package provider narrows the canonical provider/v1 contract to Traces.
 //
 // The contract itself is provider.cue in roshbhatia/provider-spec, pinned as
@@ -19,4 +21,4 @@ package provider
 // The spec's pattern constraint admits any lowercase name, and a closed struct
 // unified with it widens rather than narrows. The hidden field checks each
 // declared name against the vocabulary instead.
-#Manifest: actions: [name=string]: {_supported: name & #ActionName}
+#Manifest: actions: [string]~(name,_): {_supported: name & #ActionName}
